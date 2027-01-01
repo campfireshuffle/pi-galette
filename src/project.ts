@@ -192,7 +192,7 @@ export class Projection {
   /** First line Pi draws with visible text, without the plain padding spaces around it. */
   firstLine(lines: readonly string[], clean = (line: string) => line): string {
     const line = lines.find(candidate => this.host.tui.stripTerminalSequences(candidate).trim() !== '') ?? '';
-    return clean(line).replace(/^ +/, '').replace(/ +$/, '');
+    return clean(line).replace(ZONE_MARK, '').replace(/^ +/, '').replace(/ +$/, '');
   }
 
   /** A message's content components grouped into blocks, each with the spacers Pi draws before it. */

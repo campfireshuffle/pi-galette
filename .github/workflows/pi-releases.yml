@@ -1,13 +1,11 @@
 name: Pi releases
 
 # Weekly: run the full suite on Pi 1.6.0 and the three newest Pi releases.
-# A new Pi release that breaks pi-galette opens an issue.
+# A new Pi release that breaks pi-galette opens an issue, unless one is already open.
 on:
   schedule:
     - cron: "0 9 * * 1"
   workflow_dispatch:
-  push:
-    branches: [main]
 
 permissions:
   contents: read
@@ -16,16 +14,18 @@ permissions:
 jobs:
   check:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
-      - uses: actions/setup-node@v4
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
           cache: npm
-      - uses: astral-sh/setup-uv@v6
-      - run: npm ci
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - run: npm ci --ignore-scripts
       - run: npm run check
       - run: npm run check:private
       - run: npm run check:matrix
@@ -34,6 +34,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          open=$(gh issue list --repo "$GITHUB_REPOSITORY" --label upstream --state open --search "Weekly check failed in:title" --json number --jq length)
+          if [ "$open" != 0 ]; then exit 0; fi
           versions=$(npm view @earendil-works/pi-coding-agent versions --json | node -e 'const v=JSON.parse(require("fs").readFileSync(0));console.log(v.slice(-3).join(", "))')
           gh issue create --repo "$GITHUB_REPOSITORY" --label upstream \
             --title "Weekly check failed on Pi ${versions}" \

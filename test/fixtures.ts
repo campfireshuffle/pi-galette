@@ -65,7 +65,7 @@ export function fixtures({ Pi, Tui }: Build) {
   };
 
   let codemodeDefinition: unknown;
-  Pi.createCodemodeExtension()({ registerTool: (definition: unknown) => { codemodeDefinition = definition; } } as never);
+  Pi.createCodemodeExtension()({ on() {}, registerTool: (definition: unknown) => { codemodeDefinition = definition; } } as never);
 
   return {
     Pi,

@@ -7,6 +7,9 @@ updates:
     groups:
       dev:
         patterns: ["*"]
+    ignore:
+      - dependency-name: typescript # check:private needs the JavaScript API, which 7 dropped
+        update-types: [version-update:semver-major]
   - package-ecosystem: github-actions
     directory: /
     schedule:

@@ -37,13 +37,14 @@ moves out of order.
 - **Click a run** to open it.
 - **Click the `▾` line** to fold it again.
 - **Press Ctrl+O** (Pi's expand-tools key) to open or fold every run.
+  Clicking needs Pi's fullscreen mode; Ctrl+O works everywhere.
 - **Inside a run**, Pi works as usual: click a tool to see its full output, or
   click `Thinking...` to read it.
 
 ![An open run: Pi's own tool boxes behind a thin rail, with ▾ to fold it](docs/images/open.png)
 
-Each row shows Pi's own header for that step, with a status mark and its
-duration:
+Each row shows Pi's own header for that step, with a status mark and, when Pi
+reports one, its duration:
 
 | Mark | Meaning |
 |---|---|
@@ -63,6 +64,7 @@ pi remove npm:pi-galette
 ```
 
 If you installed it from GitHub, use `git:github.com/campfireshuffle/pi-galette`.
+To see thinking in full again, set `hideThinkingBlock` back to `false`.
 
 ## Compatibility
 

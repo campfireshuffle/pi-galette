@@ -57,7 +57,7 @@ Assistant      text           ──→  rendered as is
 
 ### Folded
 
-One click target, one line per step:
+One click target, one line per step (clicks need Pi's fullscreen mode):
 
 ```text
 ▸ ✓ read src/upload.ts                          0.1s
@@ -84,7 +84,7 @@ One click target, one line per step:
   is narrow, the title is cut, then dropped, before the meta is cut.
 - **Zone markers:** Pi's shell-integration marks (OSC 133) on the lines a row
   hides move, in Pi's order, to the start of that row. They are zero-width, so
-  terminals that jump between prompts still find every zone.
+  Pi's prompt jump (Ctrl+Shift+↑/↓ in fullscreen) still finds every zone.
 
 A tool whose renderers have no `renderCall` (or no renderers at all) never
 reaches the pass-through below. Its row is read from Pi's own render instead:
@@ -134,9 +134,9 @@ chat.render (own property) ──▶ project: runs, rules, parts ──▶ Pi's 
   tool's `renderCall`, from the moment pi-galette loads. Pi builds a resumed,
   forked or continued session's history before `session_start`, so the
   wrapper never waits for it; while pi-galette isn't installed the delegate
-  draws the renderer's own bytes and changes nothing. The component it returns draws through a `Header`
-  delegate that keeps the render context Pi passes (`isPartial`, `isError`,
-  `durationMs`). Pi calls `renderCall` again whenever a tool's state changes.
+  draws the renderer's own bytes and changes nothing. The component it returns
+  draws through a `Header` delegate that keeps the render context Pi passes
+  (`isPartial`, `isError`, `durationMs`). Pi calls `renderCall` again whenever a tool's state changes.
   The one-line title is rendered once per change: it is cached until Pi calls
   `renderCall` again, invalidates the header, or the theme or install changes.
 - **Render cost:** a steady frame does about what Pi does: each step is

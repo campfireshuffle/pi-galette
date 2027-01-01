@@ -1,13 +1,20 @@
 {
   "name": "pi-galette",
-  "version": "0.1.0",
-  "private": true,
-  "description": "Folds Pi's thinking and tool steps into quiet, expandable rows without changing what Pi renders.",
+  "version": "0.1.1",
+  "description": "Pi coding agent extension that collapses thinking blocks and tool calls into quiet one-line rows. Click any row to see everything, exactly as Pi drew it.",
   "type": "module",
   "keywords": [
     "pi-package",
     "pi",
-    "tool-rendering"
+    "pi-extension",
+    "pi-coding-agent",
+    "coding-agent",
+    "thinking-blocks",
+    "tool-calls",
+    "tool-rendering",
+    "collapse",
+    "transcript",
+    "tui"
   ],
   "repository": {
     "type": "git",
@@ -20,13 +27,15 @@
   "pi": {
     "extensions": [
       "./src/index.ts"
-    ]
+    ],
+    "image": "https://raw.githubusercontent.com/campfireshuffle/pi-galette/main/docs/images/folded.png"
   },
   "files": [
     "src",
     "README.md",
+    "CHANGELOG.md",
     "LICENSE",
-    "docs"
+    "docs/ARCHITECTURE.md"
   ],
   "scripts": {
     "typecheck": "tsc --noEmit",
@@ -46,5 +55,6 @@
     "@types/node": "22.20.7",
     "typescript": "5.9.3"
   },
-  "license": "MIT"
+  "license": "MIT",
+  "homepage": "https://github.com/campfireshuffle/pi-galette#readme"
 }

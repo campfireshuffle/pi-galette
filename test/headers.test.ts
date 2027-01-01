@@ -8,7 +8,7 @@ for (const { name, Pi } of builds) describe(name, () => {
   const cwd = '/work';
   const ui = { requestRender() {} } as never;
   let codemode: unknown;
-  Pi.createCodemodeExtension()({ registerTool: (definition: unknown) => { codemode = definition; } } as never);
+  Pi.createCodemodeExtension()({ on() {}, registerTool: (definition: unknown) => { codemode = definition; } } as never);
   const tools: Array<[string, unknown, Record<string, unknown>]> = [
     ['read', Pi.createReadToolDefinition(cwd), { path: 'src/a.ts', offset: 3, limit: 20 }],
     ['bash', Pi.createBashToolDefinition(cwd), { command: 'npm test -- --watch=false' }],

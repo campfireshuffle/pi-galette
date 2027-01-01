@@ -55,3 +55,8 @@ fewer. For example, `fix(run): keep failed steps marked while streaming`.
 
 Don't commit task notes, local paths, screenshots of private sessions, or
 anything else you wouldn't want public.
+
+## Releasing
+
+1. In a pull request, set the version with `npm version <version> --no-git-tag-version` and add it to `CHANGELOG.md`.
+2. After merging, run `gh release create v<version>`. GitHub then tests it and publishes it to npm.

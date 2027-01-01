@@ -8,7 +8,7 @@ updates:
       dev:
         patterns: ["*"]
     ignore:
-      - dependency-name: typescript # check:private needs the JavaScript API, which 7 dropped
+      - dependency-name: typescript # check:private uses the compiler API, which 7 changed
         update-types: [version-update:semver-major]
   - package-ecosystem: github-actions
     directory: /
